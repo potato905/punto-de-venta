@@ -1,1 +1,179 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172033">
+  <title>Punto de Venta</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5f9;
+      color: #172033;
+    }
+
+    header {
+      background: #172033;
+      color: white;
+      padding: 22px 18px;
+    }
+
+    header h1 {
+      font-size: 23px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 22px 16px;
+    }
+
+    .welcome {
+      margin-bottom: 22px;
+    }
+
+    .welcome h2 {
+      font-size: 21px;
+      margin-bottom: 7px;
+    }
+
+    .welcome p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .module {
+      background: white;
+      border-radius: 13px;
+      padding: 20px 14px;
+      border: 1px solid #e5e9f0;
+      min-height: 115px;
+    }
+
+    .module .icon {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .module h3 {
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .module p {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .notice {
+      margin-top: 22px;
+      padding: 15px;
+      border-radius: 12px;
+      background: #e8eefc;
+      color: #334a78;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 12px;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .modules {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Punto de Venta</h1>
+    <p>Panel de administración del negocio</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>Bienvenido</h2>
+      <p>Administra las operaciones de tu establecimiento.</p>
+    </section>
+
+    <section class="modules">
+
+      <article class="module">
+        <div class="icon">🛒</div>
+        <h3>Punto de venta</h3>
+        <p>Realizar ventas y cobrar.</p>
+      </article>
+
+      <article class="module">
+        <div class="icon">📦</div>
+        <h3>Inventario</h3>
+        <p>Productos y existencias.</p>
+      </article>
+
+      <article class="module">
+        <div class="icon">📊</div>
+        <h3>Reportes</h3>
+        <p>Consultar resultados.</p>
+      </article>
+
+      <article class="module">
+        <div class="icon">💰</div>
+        <h3>Caja</h3>
+        <p>Entradas, salidas y cortes.</p>
+      </article>
+
+      <article class="module">
+        <div class="icon">👥</div>
+        <h3>Usuarios</h3>
+        <p>Personal y permisos.</p>
+      </article>
+
+      <article class="module">
+        <div class="icon">⚙️</div>
+        <h3>Configuración</h3>
+        <p>Personalizar el negocio.</p>
+      </article>
+
+    </section>
+
+    <div class="notice">
+      Esta es la estructura inicial del sistema.
+      Próximamente conectaremos la base de datos
+      para sincronizar la información entre dispositivos.
+    </div>
+  </main>
+
+  <footer>
+    Punto de Venta · Plataforma de gestión comercial
+  </footer>
+
+</body>
+</html>
+
