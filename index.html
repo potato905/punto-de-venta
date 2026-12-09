@@ -8,302 +8,339 @@
 <title>Punto de Venta</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f3f5f9;
-  color: #172033;
-}
-
-header {
-  background: #172033;
-  color: white;
-  padding: 20px 18px;
-}
-
-header h1 {
-  font-size: 23px;
-  margin-bottom: 6px;
-}
-
-header p {
-  color: #cbd5e1;
-  font-size: 14px;
-}
-
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 22px 16px;
-}
-
-.welcome {
-  margin-bottom: 22px;
-}
-
-.welcome h2 {
-  font-size: 21px;
-  margin-bottom: 7px;
-}
-
-.welcome p {
-  color: #64748b;
-  font-size: 14px;
-}
-
-.modules {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
-}
-
-.module {
-  background: white;
-  border: 1px solid #e5e9f0;
-  border-radius: 13px;
-  padding: 20px 14px;
-  min-height: 115px;
-  text-align: left;
-  cursor: pointer;
-  color: #172033;
-}
-
-.module:active {
-  transform: scale(.98);
-  background: #eef2f8;
-}
-
-.module .icon {
-  font-size: 25px;
-  margin-bottom: 12px;
-}
-
-.module h3 {
-  font-size: 15px;
-  margin-bottom: 5px;
-}
-
-.module p {
-  font-size: 12px;
-  color: #64748b;
-}
-
-.notice {
-  margin-top: 22px;
-  padding: 15px;
-  border-radius: 12px;
-  background: #e8eefc;
-  color: #334a78;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.screen {
-  display: none;
-}
-
-.screen.active {
-  display: block;
-}
-
-.back {
-  background: #e5eaf2;
-  border: 0;
-  border-radius: 9px;
-  padding: 11px 15px;
-  margin-bottom: 22px;
-  font-size: 14px;
-  cursor: pointer;
-  color: #172033;
-}
-
-.module-page {
-  background: white;
-  border: 1px solid #e5e9f0;
-  border-radius: 13px;
-  padding: 22px;
-  margin-top: 18px;
-}
-
-.module-page .big-icon {
-  font-size: 38px;
-  margin-bottom: 12px;
-}
-
-.module-page h2 {
-  margin-bottom: 10px;
-}
-
-.module-page p {
-  color: #64748b;
-  line-height: 1.5;
-  font-size: 14px;
-}
-
-.status {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 8px 12px;
-  background: #e8f5ed;
-  color: #287344;
-  border-radius: 20px;
-  font-size: 12px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px 12px;
-  color: #94a3b8;
-  font-size: 12px;
-}
-
-@media (min-width: 600px) {
-  .modules {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f5f9;color:#172033}
+header{background:#172033;color:white;padding:20px}
+header h1{font-size:22px;margin-bottom:6px}
+header p{font-size:13px;color:#cbd5e1}
+main{max-width:900px;margin:auto;padding:20px 15px}
+.screen{display:none}
+.screen.active{display:block}
+.welcome{margin-bottom:20px}
+.welcome p,.muted{color:#64748b;font-size:13px;margin-top:6px}
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.module{background:white;border:1px solid #e5e9f0;border-radius:12px;padding:18px 12px;text-align:left;cursor:pointer;color:#172033;min-height:110px}
+.module .icon{font-size:25px;margin-bottom:10px}
+.module h3{font-size:15px;margin-bottom:5px}
+.module p{font-size:12px;color:#64748b}
+.back,.secondary,.primary,.danger{border:0;border-radius:9px;padding:12px 15px;cursor:pointer;font-size:14px}
+.back,.secondary{background:#e5eaf2;color:#172033}
+.primary{background:#172033;color:white}
+.danger{background:#fee2e2;color:#991b1b}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+input,select{width:100%;padding:12px;border:1px solid #d8dee9;border-radius:9px;background:white;font-size:15px;color:#172033}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+.field{margin-bottom:14px}
+.formbox,.product,.stat{background:white;border:1px solid #e5e9f0;border-radius:12px;padding:15px;margin-bottom:12px}
+.formbox h3{margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat strong{font-size:23px;display:block;margin-bottom:5px}
+.stat span{font-size:12px;color:#64748b}
+.product h3{font-size:16px;margin-bottom:6px}
+.product p{font-size:13px;color:#64748b;margin-top:5px}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{flex:1}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:#94a3b8;font-size:12px}
+@media(min-width:600px){.modules{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 
 <body>
-
 <header>
-  <h1>Punto de Venta</h1>
-  <p>Panel de administración del negocio</p>
+<h1>Punto de Venta</h1>
+<p>Panel de administración del negocio</p>
 </header>
 
 <main>
 
-  <section id="inicio" class="screen active">
-    <div class="welcome">
-      <h2>Bienvenido</h2>
-      <p>Administra las operaciones de tu establecimiento.</p>
-    </div>
+<section id="inicio" class="screen active">
+<div class="welcome">
+<h2>Bienvenido</h2>
+<p>Administra las operaciones de tu establecimiento.</p>
+</div>
+<div class="modules">
+<button class="module" onclick="abrirModulo('ventas')"><div class="icon">🛒</div><h3>Punto de venta</h3><p>Realizar ventas y cobrar.</p></button>
+<button class="module" onclick="abrirModulo('inventario')"><div class="icon">📦</div><h3>Inventario</h3><p>Productos y existencias.</p></button>
+<button class="module" onclick="abrirModulo('reportes')"><div class="icon">📊</div><h3>Reportes</h3><p>Consultar resultados.</p></button>
+<button class="module" onclick="abrirModulo('caja')"><div class="icon">💰</div><h3>Caja</h3><p>Entradas, salidas y cortes.</p></button>
+<button class="module" onclick="abrirModulo('usuarios')"><div class="icon">👥</div><h3>Usuarios</h3><p>Personal y permisos.</p></button>
+<button class="module" onclick="abrirModulo('configuracion')"><div class="icon">⚙️</div><h3>Configuración</h3><p>Personalizar el negocio.</p></button>
+</div>
+</section>
 
-    <div class="modules">
+<section id="modulo" class="screen">
+<button class="back" onclick="volverInicio()">← Regresar al inicio</button>
+<div class="formbox">
+<div id="moduloIcono" style="font-size:35px;margin-bottom:10px"></div>
+<h2 id="moduloTitulo"></h2>
+<p class="muted" id="moduloDescripcion"></p>
+</div>
+</section>
 
-      <button class="module" onclick="abrirModulo('ventas')">
-        <div class="icon">🛒</div>
-        <h3>Punto de venta</h3>
-        <p>Realizar ventas y cobrar.</p>
-      </button>
+<section id="inventario" class="screen">
+<button class="back" onclick="volverInicio()">← Regresar al inicio</button>
 
-      <button class="module" onclick="abrirModulo('inventario')">
-        <div class="icon">📦</div>
-        <h3>Inventario</h3>
-        <p>Productos y existencias.</p>
-      </button>
+<div class="topline">
+<div>
+<h2>📦 Inventario</h2>
+<p class="muted">Administración de productos</p>
+</div>
+<button class="primary" onclick="mostrarFormulario()">+ Agregar</button>
+</div>
 
-      <button class="module" onclick="abrirModulo('reportes')">
-        <div class="icon">📊</div>
-        <h3>Reportes</h3>
-        <p>Consultar resultados.</p>
-      </button>
+<div class="stats">
+<div class="stat"><strong id="totalProductos">0</strong><span>Productos registrados</span></div>
+<div class="stat"><strong id="valorInventario">$0.00</strong><span>Valor de existencias al costo</span></div>
+</div>
 
-      <button class="module" onclick="abrirModulo('caja')">
-        <div class="icon">💰</div>
-        <h3>Caja</h3>
-        <p>Entradas, salidas y cortes.</p>
-      </button>
+<div class="field" style="margin-top:18px">
+<input id="buscar" placeholder="Buscar por nombre o código..." oninput="mostrarProductos()">
+</div>
 
-      <button class="module" onclick="abrirModulo('usuarios')">
-        <div class="icon">👥</div>
-        <h3>Usuarios</h3>
-        <p>Personal y permisos.</p>
-      </button>
+<div id="formulario" class="formbox hidden">
+<h3 id="tituloFormulario">Nuevo producto</h3>
 
-      <button class="module" onclick="abrirModulo('configuracion')">
-        <div class="icon">⚙️</div>
-        <h3>Configuración</h3>
-        <p>Personalizar el negocio.</p>
-      </button>
+<form id="productoForm">
+<div class="field">
+<label>Nombre del producto *</label>
+<input id="nombre" required placeholder="Ej. Coca-Cola 600 ml">
+</div>
 
-    </div>
+<div class="field">
+<label>Código de barras (opcional)</label>
+<input id="codigo" placeholder="Escanear o escribir código">
+</div>
 
-    <div class="notice">
-      Sistema de gestión comercial. Selecciona un módulo
-      para acceder a sus funciones.
-    </div>
-  </section>
+<div class="field">
+<label>Categoría</label>
+<select id="categoria">
+<option value="General">General</option>
+<option value="Alimentos">Alimentos</option>
+<option value="Bebidas">Bebidas</option>
+<option value="Limpieza">Limpieza</option>
+<option value="Otros">Otros</option>
+</select>
+</div>
 
-  <section id="modulo" class="screen">
-    <button class="back" onclick="volverInicio()">← Regresar al inicio</button>
+<div class="field">
+<label>Unidad de inventario</label>
+<select id="unidad">
+<option value="pieza">Pieza</option>
+<option value="paquete">Paquete</option>
+<option value="caja">Caja</option>
+<option value="bolsa">Bolsa</option>
+<option value="kg">Kilogramo</option>
+<option value="g">Gramo</option>
+<option value="l">Litro</option>
+<option value="ml">Mililitro</option>
+<option value="unidad personalizada">Otra</option>
+</select>
+</div>
 
-    <div class="module-page">
-      <div class="big-icon" id="moduloIcono"></div>
-      <h2 id="moduloTitulo"></h2>
-      <p id="moduloDescripcion"></p>
-      <span class="status">Módulo creado correctamente</span>
-    </div>
-  </section>
+<div class="field hidden" id="unidadOtraCampo">
+<label>Nombre de unidad personalizada</label>
+<input id="unidadOtra" placeholder="Ej. Charola">
+</div>
+
+<div class="grid2">
+<div class="field">
+<label>Precio de compra *</label>
+<input id="compra" type="number" min="0" step="0.01" required placeholder="0.00">
+</div>
+<div class="field">
+<label>Precio de venta *</label>
+<input id="venta" type="number" min="0" step="0.01" required placeholder="0.00">
+</div>
+</div>
+
+<div class="grid2">
+<div class="field">
+<label>Existencias *</label>
+<input id="stock" type="number" min="0" step="0.001" required placeholder="0">
+</div>
+<div class="field">
+<label>Stock mínimo</label>
+<input id="minimo" type="number" min="0" step="0.001" value="0">
+</div>
+</div>
+
+<div class="field">
+<label>Control de existencias</label>
+<select id="control">
+<option value="si">Sí, descontar al vender</option>
+<option value="no">No controlar existencias</option>
+</select>
+</div>
+
+<div class="actions">
+<button class="primary" type="submit">Guardar producto</button>
+<button class="secondary" type="button" onclick="cerrarFormulario()">Cancelar</button>
+</div>
+</form>
+</div>
+
+<div id="listaProductos"></div>
+</section>
 
 </main>
 
-<footer>
-  Punto de Venta · Plataforma de gestión comercial
-</footer>
+<footer>Punto de Venta · Plataforma de gestión comercial</footer>
 
 <script>
-const modulos = {
-  ventas: {
-    titulo: "Punto de venta",
-    icono: "🛒",
-    descripcion: "Aquí construiremos la caja registradora, el carrito de compras, los cobros y la generación de tickets."
-  },
-  inventario: {
-    titulo: "Inventario",
-    icono: "📦",
-    descripcion: "Aquí administraremos productos, precios, existencias, categorías y movimientos de inventario."
-  },
-  reportes: {
-    titulo: "Reportes",
-    icono: "📊",
-    descripcion: "Aquí podrás consultar ventas, ganancias, productos vendidos y resultados del negocio."
-  },
-  caja: {
-    titulo: "Caja",
-    icono: "💰",
-    descripcion: "Aquí controlaremos apertura de caja, entradas, salidas, pagos y cortes."
-  },
-  usuarios: {
-    titulo: "Usuarios y permisos",
-    icono: "👥",
-    descripcion: "Aquí administraremos empleados, cuentas, roles y permisos de acceso."
-  },
-  configuracion: {
-    titulo: "Configuración",
-    icono: "⚙️",
-    descripcion: "Aquí podrás personalizar el nombre, logotipo, colores y datos de tu establecimiento."
-  }
+let productos=[];
+let editando=null;
+
+const modulos={
+ventas:["🛒","Punto de venta","Aquí construiremos la caja registradora y el carrito."],
+reportes:["📊","Reportes","Aquí consultaremos las ventas y resultados."],
+caja:["💰","Caja","Aquí controlaremos entradas, salidas y cortes."],
+usuarios:["👥","Usuarios y permisos","Aquí administraremos empleados y permisos."],
+configuracion:["⚙️","Configuración","Aquí personalizaremos el establecimiento."]
 };
 
-function abrirModulo(nombre) {
-  const modulo = modulos[nombre];
-
-  if (!modulo) return;
-
-  document.getElementById("inicio").classList.remove("active");
-  document.getElementById("modulo").classList.add("active");
-
-  document.getElementById("moduloTitulo").textContent = modulo.titulo;
-  document.getElementById("moduloIcono").textContent = modulo.icono;
-  document.getElementById("moduloDescripcion").textContent = modulo.descripcion;
-
-  window.scrollTo(0, 0);
+function ocultarPantallas(){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
 }
 
-function volverInicio() {
-  document.getElementById("modulo").classList.remove("active");
-  document.getElementById("inicio").classList.add("active");
-
-  window.scrollTo(0, 0);
+function abrirModulo(nombre){
+ocultarPantallas();
+if(nombre==="inventario"){
+document.getElementById("inventario").classList.add("active");
+mostrarProductos();
+}else{
+const m=modulos[nombre];
+document.getElementById("moduloIcono").textContent=m[0];
+document.getElementById("moduloTitulo").textContent=m[1];
+document.getElementById("moduloDescripcion").textContent=m[2];
+document.getElementById("modulo").classList.add("active");
 }
+window.scrollTo(0,0);
+}
+
+function volverInicio(){
+ocultarPantallas();
+document.getElementById("inicio").classList.add("active");
+cerrarFormulario();
+window.scrollTo(0,0);
+}
+
+document.getElementById("unidad").addEventListener("change",function(){
+document.getElementById("unidadOtraCampo").classList.toggle("hidden",this.value!=="unidad personalizada");
+});
+
+function mostrarFormulario(id=null){
+editando=id;
+document.getElementById("productoForm").reset();
+document.getElementById("unidadOtraCampo").classList.add("hidden");
+document.getElementById("tituloFormulario").textContent=id===null?"Nuevo producto":"Editar producto";
+if(id!==null){
+const p=productos.find(x=>x.id===id);
+if(!p)return;
+["nombre","codigo","categoria","unidad","compra","venta","stock","minimo","control"].forEach(k=>document.getElementById(k).value=p[k]??"");
+if(p.unidad==="unidad personalizada"){
+document.getElementById("unidadOtraCampo").classList.remove("hidden");
+document.getElementById("unidadOtra").value=p.unidadOtra||"";
+}
+}
+document.getElementById("formulario").classList.remove("hidden");
+document.getElementById("formulario").scrollIntoView({behavior:"smooth"});
+}
+
+function cerrarFormulario(){
+document.getElementById("formulario").classList.add("hidden");
+document.getElementById("productoForm").reset();
+editando=null;
+}
+
+document.getElementById("productoForm").addEventListener("submit",function(e){
+e.preventDefault();
+const nombre=document.getElementById("nombre").value.trim();
+const codigo=document.getElementById("codigo").value.trim();
+const duplicado=productos.some(p=>p.codigo && p.codigo===codigo && p.id!==editando);
+if(duplicado){alert("Ya existe un producto con ese código.");return;}
+const unidad=document.getElementById("unidad").value;
+const p={
+id:editando??Date.now(),
+nombre,
+codigo,
+categoria:document.getElementById("categoria").value,
+unidad,
+unidadOtra:unidad==="unidad personalizada"?document.getElementById("unidadOtra").value.trim():"",
+compra:Number(document.getElementById("compra").value),
+venta:Number(document.getElementById("venta").value),
+stock:Number(document.getElementById("stock").value),
+minimo:Number(document.getElementById("minimo").value||0),
+control:document.getElementById("control").value
+};
+if(editando===null)productos.push(p);
+else productos=productos.map(x=>x.id===editando?p:x);
+guardar();
+cerrarFormulario();
+mostrarProductos();
+});
+
+function guardar(){
+localStorage.setItem("pos_demo_productos",JSON.stringify(productos));
+}
+
+function cargar(){
+try{productos=JSON.parse(localStorage.getItem("pos_demo_productos"))||[];}
+catch(e){productos=[];}
+mostrarProductos();
+}
+
+function dinero(n){
+return new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"}).format(n);
+}
+
+function mostrarProductos(){
+const q=document.getElementById("buscar").value.toLowerCase();
+const lista=productos.filter(p=>p.nombre.toLowerCase().includes(q)||(p.codigo||"").toLowerCase().includes(q));
+document.getElementById("totalProductos").textContent=productos.length;
+document.getElementById("valorInventario").textContent=dinero(productos.reduce((s,p)=>s+p.compra*p.stock,0));
+const cont=document.getElementById("listaProductos");
+cont.innerHTML="";
+if(lista.length===0){
+cont.innerHTML='<div class="formbox"><p class="muted">No hay productos para mostrar. Agrega tu primer producto.</p></div>';
+return;
+}
+lista.forEach(p=>{
+const u=p.unidad==="unidad personalizada"?(p.unidadOtra||"Otra"):p.unidad;
+const alerta=p.control==="si"&&p.stock<=p.minimo;
+const card=document.createElement("div");
+card.className="product";
+card.innerHTML=`
+<h3></h3>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<div class="actions">
+<button class="secondary editar">Editar</button>
+<button class="danger eliminar">Eliminar</button>
+</div>`;
+card.querySelector("h3").textContent=p.nombre;
+const ps=card.querySelectorAll("p");
+ps[0].textContent="Categoría: "+p.categoria;
+ps[1].textContent="Código: "+(p.codigo||"Sin código");
+ps[2].textContent="Compra: "+dinero(p.compra)+" · Venta: "+dinero(p.venta);
+ps[3].textContent=p.control==="si"?"Existencias: "+p.stock+" "+u+(alerta?" · STOCK BAJO":""):"Sin control de existencias";
+if(alerta)ps[3].style.color="#b45309";
+card.querySelector(".editar").onclick=()=>mostrarFormulario(p.id);
+card.querySelector(".eliminar").onclick=()=>{
+if(confirm("¿Eliminar "+p.nombre+"?")){
+productos=productos.filter(x=>x.id!==p.id);
+guardar();
+mostrarProductos();
+}
+};
+cont.appendChild(card);
+});
+}
+
+cargar();
 </script>
-
 </body>
 </html>
