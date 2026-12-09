@@ -2,178 +2,308 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#172033">
-  <title>Punto de Venta</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172033">
+<title>Punto de Venta</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f5f9;
-      color: #172033;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  color: #172033;
+}
 
-    header {
-      background: #172033;
-      color: white;
-      padding: 22px 18px;
-    }
+header {
+  background: #172033;
+  color: white;
+  padding: 20px 18px;
+}
 
-    header h1 {
-      font-size: 23px;
-      margin-bottom: 6px;
-    }
+header h1 {
+  font-size: 23px;
+  margin-bottom: 6px;
+}
 
-    header p {
-      color: #cbd5e1;
-      font-size: 14px;
-    }
+header p {
+  color: #cbd5e1;
+  font-size: 14px;
+}
 
-    main {
-      max-width: 900px;
-      margin: auto;
-      padding: 22px 16px;
-    }
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 22px 16px;
+}
 
-    .welcome {
-      margin-bottom: 22px;
-    }
+.welcome {
+  margin-bottom: 22px;
+}
 
-    .welcome h2 {
-      font-size: 21px;
-      margin-bottom: 7px;
-    }
+.welcome h2 {
+  font-size: 21px;
+  margin-bottom: 7px;
+}
 
-    .welcome p {
-      color: #64748b;
-      font-size: 14px;
-    }
+.welcome p {
+  color: #64748b;
+  font-size: 14px;
+}
 
-    .modules {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 13px;
-    }
+.modules {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
 
-    .module {
-      background: white;
-      border-radius: 13px;
-      padding: 20px 14px;
-      border: 1px solid #e5e9f0;
-      min-height: 115px;
-    }
+.module {
+  background: white;
+  border: 1px solid #e5e9f0;
+  border-radius: 13px;
+  padding: 20px 14px;
+  min-height: 115px;
+  text-align: left;
+  cursor: pointer;
+  color: #172033;
+}
 
-    .module .icon {
-      font-size: 25px;
-      margin-bottom: 12px;
-    }
+.module:active {
+  transform: scale(.98);
+  background: #eef2f8;
+}
 
-    .module h3 {
-      font-size: 15px;
-      margin-bottom: 5px;
-    }
+.module .icon {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
 
-    .module p {
-      font-size: 12px;
-      color: #64748b;
-    }
+.module h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
 
-    .notice {
-      margin-top: 22px;
-      padding: 15px;
-      border-radius: 12px;
-      background: #e8eefc;
-      color: #334a78;
-      font-size: 13px;
-      line-height: 1.5;
-    }
+.module p {
+  font-size: 12px;
+  color: #64748b;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px 12px;
-      color: #94a3b8;
-      font-size: 12px;
-    }
+.notice {
+  margin-top: 22px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #e8eefc;
+  color: #334a78;
+  font-size: 13px;
+  line-height: 1.5;
+}
 
-    @media (min-width: 600px) {
-      .modules {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-  </style>
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.back {
+  background: #e5eaf2;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 15px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #172033;
+}
+
+.module-page {
+  background: white;
+  border: 1px solid #e5e9f0;
+  border-radius: 13px;
+  padding: 22px;
+  margin-top: 18px;
+}
+
+.module-page .big-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.module-page h2 {
+  margin-bottom: 10px;
+}
+
+.module-page p {
+  color: #64748b;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 12px;
+  background: #e8f5ed;
+  color: #287344;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 12px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media (min-width: 600px) {
+  .modules {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>Punto de Venta</h1>
-    <p>Panel de administración del negocio</p>
-  </header>
+<header>
+  <h1>Punto de Venta</h1>
+  <p>Panel de administración del negocio</p>
+</header>
 
-  <main>
-    <section class="welcome">
+<main>
+
+  <section id="inicio" class="screen active">
+    <div class="welcome">
       <h2>Bienvenido</h2>
       <p>Administra las operaciones de tu establecimiento.</p>
-    </section>
+    </div>
 
-    <section class="modules">
+    <div class="modules">
 
-      <article class="module">
+      <button class="module" onclick="abrirModulo('ventas')">
         <div class="icon">🛒</div>
         <h3>Punto de venta</h3>
         <p>Realizar ventas y cobrar.</p>
-      </article>
+      </button>
 
-      <article class="module">
+      <button class="module" onclick="abrirModulo('inventario')">
         <div class="icon">📦</div>
         <h3>Inventario</h3>
         <p>Productos y existencias.</p>
-      </article>
+      </button>
 
-      <article class="module">
+      <button class="module" onclick="abrirModulo('reportes')">
         <div class="icon">📊</div>
         <h3>Reportes</h3>
         <p>Consultar resultados.</p>
-      </article>
+      </button>
 
-      <article class="module">
+      <button class="module" onclick="abrirModulo('caja')">
         <div class="icon">💰</div>
         <h3>Caja</h3>
         <p>Entradas, salidas y cortes.</p>
-      </article>
+      </button>
 
-      <article class="module">
+      <button class="module" onclick="abrirModulo('usuarios')">
         <div class="icon">👥</div>
         <h3>Usuarios</h3>
         <p>Personal y permisos.</p>
-      </article>
+      </button>
 
-      <article class="module">
+      <button class="module" onclick="abrirModulo('configuracion')">
         <div class="icon">⚙️</div>
         <h3>Configuración</h3>
         <p>Personalizar el negocio.</p>
-      </article>
+      </button>
 
-    </section>
+    </div>
 
     <div class="notice">
-      Esta es la estructura inicial del sistema.
-      Próximamente conectaremos la base de datos
-      para sincronizar la información entre dispositivos.
+      Sistema de gestión comercial. Selecciona un módulo
+      para acceder a sus funciones.
     </div>
-  </main>
+  </section>
 
-  <footer>
-    Punto de Venta · Plataforma de gestión comercial
-  </footer>
+  <section id="modulo" class="screen">
+    <button class="back" onclick="volverInicio()">← Regresar al inicio</button>
+
+    <div class="module-page">
+      <div class="big-icon" id="moduloIcono"></div>
+      <h2 id="moduloTitulo"></h2>
+      <p id="moduloDescripcion"></p>
+      <span class="status">Módulo creado correctamente</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Punto de Venta · Plataforma de gestión comercial
+</footer>
+
+<script>
+const modulos = {
+  ventas: {
+    titulo: "Punto de venta",
+    icono: "🛒",
+    descripcion: "Aquí construiremos la caja registradora, el carrito de compras, los cobros y la generación de tickets."
+  },
+  inventario: {
+    titulo: "Inventario",
+    icono: "📦",
+    descripcion: "Aquí administraremos productos, precios, existencias, categorías y movimientos de inventario."
+  },
+  reportes: {
+    titulo: "Reportes",
+    icono: "📊",
+    descripcion: "Aquí podrás consultar ventas, ganancias, productos vendidos y resultados del negocio."
+  },
+  caja: {
+    titulo: "Caja",
+    icono: "💰",
+    descripcion: "Aquí controlaremos apertura de caja, entradas, salidas, pagos y cortes."
+  },
+  usuarios: {
+    titulo: "Usuarios y permisos",
+    icono: "👥",
+    descripcion: "Aquí administraremos empleados, cuentas, roles y permisos de acceso."
+  },
+  configuracion: {
+    titulo: "Configuración",
+    icono: "⚙️",
+    descripcion: "Aquí podrás personalizar el nombre, logotipo, colores y datos de tu establecimiento."
+  }
+};
+
+function abrirModulo(nombre) {
+  const modulo = modulos[nombre];
+
+  if (!modulo) return;
+
+  document.getElementById("inicio").classList.remove("active");
+  document.getElementById("modulo").classList.add("active");
+
+  document.getElementById("moduloTitulo").textContent = modulo.titulo;
+  document.getElementById("moduloIcono").textContent = modulo.icono;
+  document.getElementById("moduloDescripcion").textContent = modulo.descripcion;
+
+  window.scrollTo(0, 0);
+}
+
+function volverInicio() {
+  document.getElementById("modulo").classList.remove("active");
+  document.getElementById("inicio").classList.add("active");
+
+  window.scrollTo(0, 0);
+}
+</script>
 
 </body>
 </html>
-
