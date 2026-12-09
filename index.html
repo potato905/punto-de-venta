@@ -43,6 +43,12 @@ label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
 .actions button{flex:1}
 .hidden{display:none!important}
 footer{text-align:center;padding:25px;color:#94a3b8;font-size:12px}
+.category-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e5e9f0}
+.category-row:last-child{border-bottom:0}
+.category-name{font-size:14px;font-weight:bold;overflow-wrap:anywhere}
+.category-actions{display:flex;gap:7px;flex-shrink:0}
+.category-actions button{padding:9px 11px}
+.emoji-preview{font-size:13px;color:#64748b;margin-top:6px}
 @media(min-width:600px){.modules{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -95,6 +101,38 @@ footer{text-align:center;padding:25px;color:#94a3b8;font-size:12px}
 <div class="stat"><strong id="valorInventario">$0.00</strong><span>Valor de existencias al costo</span></div>
 </div>
 
+<div class="topline">
+<h3>Administrar categorías</h3>
+<button class="secondary" onclick="alternarCategorias()">Gestionar categorías</button>
+</div>
+
+<div id="panelCategorias" class="formbox hidden">
+<h3 id="tituloCategoria">Nueva categoría</h3>
+
+<form id="categoriaForm">
+<div class="field">
+<label>Nombre de la categoría *</label>
+<input id="nombreCategoria" required maxlength="50" placeholder="Ej. Bebidas, Herramientas, Accesorios...">
+</div>
+
+<div class="field">
+<label>Emoji (opcional)</label>
+<input id="emojiCategoria" maxlength="8" placeholder="Se sugerirá automáticamente">
+<p class="emoji-preview" id="ayudaEmoji">Si no se reconoce la categoría, quedará sin emoji.</p>
+</div>
+
+<div class="actions">
+<button class="primary" type="submit" id="guardarCategoriaBtn">Guardar categoría</button>
+<button class="secondary" type="button" onclick="cancelarEdicionCategoria()">Cancelar</button>
+</div>
+</form>
+
+<div style="margin-top:22px">
+<h3>Categorías registradas</h3>
+<div id="listaCategorias" style="margin-top:10px"></div>
+</div>
+</div>
+
 <div class="field" style="margin-top:18px">
 <input id="buscar" placeholder="Buscar por nombre o código..." oninput="mostrarProductos()">
 </div>
@@ -116,11 +154,7 @@ footer{text-align:center;padding:25px;color:#94a3b8;font-size:12px}
 <div class="field">
 <label>Categoría</label>
 <select id="categoria">
-<option value="General">General</option>
-<option value="Alimentos">Alimentos</option>
-<option value="Bebidas">Bebidas</option>
-<option value="Limpieza">Limpieza</option>
-<option value="Otros">Otros</option>
+<option value="Sin categoría">Sin categoría</option>
 </select>
 </div>
 
@@ -190,7 +224,9 @@ footer{text-align:center;padding:25px;color:#94a3b8;font-size:12px}
 
 <script>
 let productos=[];
+let categorias=[];
 let editando=null;
+let editandoCategoria=null;
 
 const modulos={
 ventas:["🛒","Punto de venta","Aquí construiremos la caja registradora y el carrito."],
@@ -223,6 +259,7 @@ function volverInicio(){
 ocultarPantallas();
 document.getElementById("inicio").classList.add("active");
 cerrarFormulario();
+document.getElementById("panelCategorias").classList.add("hidden");
 window.scrollTo(0,0);
 }
 
@@ -230,11 +267,187 @@ document.getElementById("unidad").addEventListener("change",function(){
 document.getElementById("unidadOtraCampo").classList.toggle("hidden",this.value!=="unidad personalizada");
 });
 
+/* CATEGORÍAS */
+
+function sugerirEmoji(nombre){
+const texto=nombre.toLowerCase();
+
+const reglas=[
+{palabras:["bebida","bebidas","refresco","refrescos","agua","aguas","jugo","jugos","cafe","café"],emoji:"🥤"},
+{palabras:["abarrote","abarrotes","despensa","enlatado","enlatados"],emoji:"🥫"},
+{palabras:["carne","carnes","pollo","res","cerdo"],emoji:"🥩"},
+{palabras:["fruta","frutas","verdura","verduras"],emoji:"🥬"},
+{palabras:["comida","comidas","platillo","platillos","hamburguesa","taco","tacos"],emoji:"🍔"},
+{palabras:["postre","postres","pastel","pasteles","pan","panaderia","panadería"],emoji:"🍰"},
+{palabras:["botana","botanas","snack","snacks","papas","frituras"],emoji:"🍿"},
+{palabras:["limpieza","detergente","jabon","jabón"],emoji:"🧴"},
+{palabras:["higiene","shampoo","cosmetico","cosmeticos","cosmético","cosméticos"],emoji:"🧼"},
+{palabras:["desechable","desechables","vaso","vasos","plato","platos"],emoji:"📦"},
+{palabras:["ropa","zapato","zapatos","vestido","vestidos"],emoji:"👕"},
+{palabras:["farmacia","medicina","medicamento","medicamentos"],emoji:"💊"},
+{palabras:["mascota","mascotas","perro","perros","gato","gatos"],emoji:"🐶"},
+{palabras:["herramienta","herramientas","ferreteria","ferretería"],emoji:"🔧"}
+];
+
+for(const regla of reglas){
+if(regla.palabras.some(p=>texto.includes(p)))return regla.emoji;
+}
+return "";
+}
+
+document.getElementById("nombreCategoria").addEventListener("input",function(){
+if(editandoCategoria!==null)return;
+const sugerencia=sugerirEmoji(this.value.trim());
+document.getElementById("emojiCategoria").value=sugerencia;
+document.getElementById("ayudaEmoji").textContent=sugerencia
+?"Emoji sugerido automáticamente. Puedes cambiarlo o quitarlo."
+:"No se reconoció la categoría. Se guardará sin emoji, a menos que elijas uno.";
+});
+
+function alternarCategorias(){
+const panel=document.getElementById("panelCategorias");
+panel.classList.toggle("hidden");
+if(!panel.classList.contains("hidden")){
+cancelarEdicionCategoria();
+mostrarCategorias();
+panel.scrollIntoView({behavior:"smooth"});
+}
+}
+
+function guardarCategorias(){
+localStorage.setItem("pos_demo_categorias",JSON.stringify(categorias));
+}
+
+function mostrarCategorias(){
+const cont=document.getElementById("listaCategorias");
+cont.innerHTML="";
+
+actualizarSelectorCategorias();
+
+if(categorias.length===0){
+cont.innerHTML='<p class="muted">Todavía no hay categorías. Crea la primera.</p>';
+return;
+}
+
+categorias.forEach(cat=>{
+const cantidad=productos.filter(p=>p.categoria===cat.nombre).length;
+const fila=document.createElement("div");
+fila.className="category-row";
+
+const nombre=document.createElement("div");
+nombre.className="category-name";
+nombre.textContent=(cat.emoji?cat.emoji+" ":"")+cat.nombre+" ("+cantidad+")";
+
+const acciones=document.createElement("div");
+acciones.className="category-actions";
+
+const editar=document.createElement("button");
+editar.className="secondary";
+editar.textContent="Editar";
+editar.onclick=()=>editarCategoria(cat.nombre);
+
+const eliminar=document.createElement("button");
+eliminar.className="danger";
+eliminar.textContent="Eliminar";
+eliminar.onclick=()=>eliminarCategoria(cat.nombre);
+
+acciones.append(editar,eliminar);
+fila.append(nombre,acciones);
+cont.appendChild(fila);
+});
+}
+
+function actualizarSelectorCategorias(){
+const selector=document.getElementById("categoria");
+const valorActual=selector.value;
+selector.innerHTML='<option value="Sin categoría">Sin categoría</option>';
+
+categorias.forEach(cat=>{
+const opcion=document.createElement("option");
+opcion.value=cat.nombre;
+opcion.textContent=(cat.emoji?cat.emoji+" ":"")+cat.nombre;
+selector.appendChild(opcion);
+});
+
+selector.value=[...selector.options].some(o=>o.value===valorActual)?valorActual:"Sin categoría";
+}
+
+document.getElementById("categoriaForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const nombre=document.getElementById("nombreCategoria").value.trim();
+const emoji=document.getElementById("emojiCategoria").value.trim();
+
+if(!nombre){alert("Escribe el nombre de la categoría.");return;}
+
+const repetida=categorias.some(c=>
+c.nombre.toLowerCase()===nombre.toLowerCase()&&c.nombre!==editandoCategoria
+);
+if(repetida){alert("Ya existe una categoría con ese nombre.");return;}
+
+if(editandoCategoria===null){
+categorias.push({nombre,emoji});
+}else{
+const anterior=editandoCategoria;
+categorias=categorias.map(c=>c.nombre===anterior?{nombre,emoji}:c);
+productos=productos.map(p=>p.categoria===anterior?{...p,categoria:nombre}:p);
+guardar();
+}
+
+guardarCategorias();
+cancelarEdicionCategoria();
+mostrarCategorias();
+mostrarProductos();
+});
+
+function editarCategoria(nombre){
+const cat=categorias.find(c=>c.nombre===nombre);
+if(!cat)return;
+
+editandoCategoria=nombre;
+document.getElementById("nombreCategoria").value=cat.nombre;
+document.getElementById("emojiCategoria").value=cat.emoji||"";
+document.getElementById("tituloCategoria").textContent="Editar categoría";
+document.getElementById("guardarCategoriaBtn").textContent="Guardar cambios";
+document.getElementById("ayudaEmoji").textContent="Puedes cambiar el emoji o dejarlo vacío.";
+document.getElementById("nombreCategoria").scrollIntoView({behavior:"smooth"});
+}
+
+function cancelarEdicionCategoria(){
+editandoCategoria=null;
+document.getElementById("categoriaForm").reset();
+document.getElementById("tituloCategoria").textContent="Nueva categoría";
+document.getElementById("guardarCategoriaBtn").textContent="Guardar categoría";
+document.getElementById("ayudaEmoji").textContent="Si no se reconoce la categoría, quedará sin emoji.";
+}
+
+function eliminarCategoria(nombre){
+const cantidad=productos.filter(p=>p.categoria===nombre).length;
+const mensaje=cantidad>0
+?"La categoría tiene "+cantidad+" producto(s).\n\nLos productos NO se eliminarán. Pasarán a 'Sin categoría'.\n\n¿Deseas continuar?"
+?"¿Eliminar esta categoría?";
+
+if(!confirm(mensaje))return;
+
+categorias=categorias.filter(c=>c.nombre!==nombre);
+productos=productos.map(p=>p.categoria===nombre?{...p,categoria:"Sin categoría"}:p);
+
+guardarCategorias();
+guardar();
+cancelarEdicionCategoria();
+mostrarCategorias();
+mostrarProductos();
+}
+
+/* PRODUCTOS */
+
 function mostrarFormulario(id=null){
 editando=id;
 document.getElementById("productoForm").reset();
 document.getElementById("unidadOtraCampo").classList.add("hidden");
+actualizarSelectorCategorias();
 document.getElementById("tituloFormulario").textContent=id===null?"Nuevo producto":"Editar producto";
+
 if(id!==null){
 const p=productos.find(x=>x.id===id);
 if(!p)return;
@@ -244,6 +457,7 @@ document.getElementById("unidadOtraCampo").classList.remove("hidden");
 document.getElementById("unidadOtra").value=p.unidadOtra||"";
 }
 }
+
 document.getElementById("formulario").classList.remove("hidden");
 document.getElementById("formulario").scrollIntoView({behavior:"smooth"});
 }
@@ -258,8 +472,9 @@ document.getElementById("productoForm").addEventListener("submit",function(e){
 e.preventDefault();
 const nombre=document.getElementById("nombre").value.trim();
 const codigo=document.getElementById("codigo").value.trim();
-const duplicado=productos.some(p=>p.codigo && p.codigo===codigo && p.id!==editando);
+const duplicado=productos.some(p=>p.codigo&&p.codigo===codigo&&p.id!==editando);
 if(duplicado){alert("Ya existe un producto con ese código.");return;}
+
 const unidad=document.getElementById("unidad").value;
 const p={
 id:editando??Date.now(),
@@ -274,8 +489,10 @@ stock:Number(document.getElementById("stock").value),
 minimo:Number(document.getElementById("minimo").value||0),
 control:document.getElementById("control").value
 };
+
 if(editando===null)productos.push(p);
 else productos=productos.map(x=>x.id===editando?p:x);
+
 guardar();
 cerrarFormulario();
 mostrarProductos();
@@ -286,8 +503,23 @@ localStorage.setItem("pos_demo_productos",JSON.stringify(productos));
 }
 
 function cargar(){
-try{productos=JSON.parse(localStorage.getItem("pos_demo_productos"))||[];}
-catch(e){productos=[];}
+try{
+productos=JSON.parse(localStorage.getItem("pos_demo_productos"))||[];
+}catch(e){productos=[];}
+
+try{
+categorias=JSON.parse(localStorage.getItem("pos_demo_categorias"));
+if(!Array.isArray(categorias))categorias=null;
+}catch(e){categorias=null;}
+
+/* Recuperar categorías que ya existían en productos */
+if(!categorias){
+const nombres=[...new Set(productos.map(p=>p.categoria).filter(c=>c&&c!=="Sin categoría"))];
+categorias=nombres.map(nombre=>({nombre,emoji:sugerirEmoji(nombre)}));
+guardarCategorias();
+}
+
+mostrarCategorias();
 mostrarProductos();
 }
 
@@ -297,18 +529,28 @@ return new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"}).format(n
 
 function mostrarProductos(){
 const q=document.getElementById("buscar").value.toLowerCase();
-const lista=productos.filter(p=>p.nombre.toLowerCase().includes(q)||(p.codigo||"").toLowerCase().includes(q));
+const lista=productos.filter(p=>
+(p.nombre||"").toLowerCase().includes(q)||
+(p.codigo||"").toLowerCase().includes(q)
+);
+
 document.getElementById("totalProductos").textContent=productos.length;
-document.getElementById("valorInventario").textContent=dinero(productos.reduce((s,p)=>s+p.compra*p.stock,0));
+document.getElementById("valorInventario").textContent=dinero(productos.reduce((s,p)=>s+(Number(p.compra)||0)*(Number(p.stock)||0),0));
+
 const cont=document.getElementById("listaProductos");
 cont.innerHTML="";
+
 if(lista.length===0){
 cont.innerHTML='<div class="formbox"><p class="muted">No hay productos para mostrar. Agrega tu primer producto.</p></div>';
 return;
 }
+
 lista.forEach(p=>{
 const u=p.unidad==="unidad personalizada"?(p.unidadOtra||"Otra"):p.unidad;
 const alerta=p.control==="si"&&p.stock<=p.minimo;
+const categoria=categorias.find(c=>c.nombre===p.categoria);
+const nombreCategoria=categoria?(categoria.emoji?categoria.emoji+" ":"")+categoria.nombre:(p.categoria||"Sin categoría");
+
 const card=document.createElement("div");
 card.className="product";
 card.innerHTML=`
@@ -321,13 +563,15 @@ card.innerHTML=`
 <button class="secondary editar">Editar</button>
 <button class="danger eliminar">Eliminar</button>
 </div>`;
+
 card.querySelector("h3").textContent=p.nombre;
 const ps=card.querySelectorAll("p");
-ps[0].textContent="Categoría: "+p.categoria;
+ps[0].textContent="Categoría: "+nombreCategoria;
 ps[1].textContent="Código: "+(p.codigo||"Sin código");
 ps[2].textContent="Compra: "+dinero(p.compra)+" · Venta: "+dinero(p.venta);
 ps[3].textContent=p.control==="si"?"Existencias: "+p.stock+" "+u+(alerta?" · STOCK BAJO":""):"Sin control de existencias";
 if(alerta)ps[3].style.color="#b45309";
+
 card.querySelector(".editar").onclick=()=>mostrarFormulario(p.id);
 card.querySelector(".eliminar").onclick=()=>{
 if(confirm("¿Eliminar "+p.nombre+"?")){
