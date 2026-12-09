@@ -421,22 +421,35 @@ document.getElementById("guardarCategoriaBtn").textContent="Guardar categoría";
 document.getElementById("ayudaEmoji").textContent="Si no se reconoce la categoría, quedará sin emoji.";
 }
 
+
 function eliminarCategoria(nombre){
-const cantidad=productos.filter(p=>p.categoria===nombre).length;
-const mensaje=cantidad>0
-?"La categoría tiene "+cantidad+" producto(s).\n\nLos productos NO se eliminarán. Pasarán a 'Sin categoría'.\n\n¿Deseas continuar?"
-?"¿Eliminar esta categoría?";
+  const cantidad=productos.filter(p=>p.categoria===nombre).length;
 
-if(!confirm(mensaje))return;
+  let mensaje;
 
-categorias=categorias.filter(c=>c.nombre!==nombre);
-productos=productos.map(p=>p.categoria===nombre?{...p,categoria:"Sin categoría"}:p);
+  if(cantidad>0){
+    mensaje="La categoría tiene "+cantidad+" producto(s).\n\n"+
+    "Los productos NO se eliminarán. Pasarán a 'Sin categoría'.\n\n"+
+    "¿Deseas continuar?";
+  }else{
+    mensaje="¿Eliminar esta categoría?";
+  }
 
-guardarCategorias();
-guardar();
-cancelarEdicionCategoria();
-mostrarCategorias();
-mostrarProductos();
+  if(!confirm(mensaje))return;
+
+  categorias=categorias.filter(c=>c.nombre!==nombre);
+
+  productos=productos.map(p=>
+    p.categoria===nombre
+    ? {...p,categoria:"Sin categoría"}
+    : p
+  );
+
+  guardarCategorias();
+  guardar();
+  cancelarEdicionCategoria();
+  mostrarCategorias();
+  mostrarProductos();
 }
 
 /* PRODUCTOS */
